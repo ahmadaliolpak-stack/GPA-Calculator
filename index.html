@@ -4,1274 +4,335 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student GPA Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --primary-color: #4361ee;
-            --primary-dark: #3a56d4;
-            --secondary-color: #7209b7;
-            --success-color: #4cc9f0;
-            --danger-color: #ff6b6b;
-            --warning-color: #ff9e6b;
-            --light-bg: #f8f9fa;
-            --dark-bg: #212529;
-            --card-bg: #ffffff;
-            --text-light: #f8f9fa;
-            --text-dark: #212529;
-            --border-color: #dee2e6;
-            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-            --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.12);
-            --transition: all 0.3s ease;
-        }
-
-        .dark-mode {
-            --primary-color: #4cc9f0;
-            --primary-dark: #3aa8d4;
-            --secondary-color: #9d4edd;
-            --success-color: #7209b7;
-            --danger-color: #ff9e6b;
-            --warning-color: #ff9e6b;
-            --light-bg: #121212;
-            --dark-bg: #f8f9fa;
-            --card-bg: #1e1e1e;
-            --text-light: #212529;
-            --text-dark: #f8f9fa;
-            --border-color: #343a40;
-            --shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-            --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.35);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background-color: var(--light-bg);
-            color: var(--text-dark);
-            transition: var(--transition);
-            min-height: 100vh;
-            padding-bottom: 2rem;
-        }
-
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 1.5rem;
-        }
-
-        header {
-            text-align: center;
-            padding: 2.5rem 0 1.5rem;
-            position: relative;
-        }
-
-        h1 {
-            color: var(--primary-color);
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
-            letter-spacing: -0.5px;
-            animation: fadeIn 0.8s ease-out;
-        }
-
-        .subtitle {
-            color: var(--text-dark);
-            opacity: 0.8;
-            font-size: 1.1rem;
-            max-width: 700px;
-            margin: 0 auto;
-            animation: fadeIn 1s ease-out;
-        }
-
-        .controls {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin: 1.5rem 0 2rem;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .theme-toggle, .reset-btn {
-            background-color: var(--card-bg);
-            color: var(--primary-color);
-            border: 2px solid var(--primary-color);
-            padding: 0.7rem 1.2rem;
-            border-radius: 50px;
-            cursor: pointer;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: var(--transition);
-            box-shadow: var(--shadow);
-        }
-
-        .theme-toggle:hover, .reset-btn:hover {
-            background-color: var(--primary-color);
-            color: white;
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-hover);
-        }
-
-        .calculator-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2.5rem;
-        }
-
-        .card {
-            background-color: var(--card-bg);
-            border-radius: 16px;
-            padding: 1.8rem;
-            box-shadow: var(--shadow);
-            transition: var(--transition);
-            border: 1px solid var(--border-color);
-            animation: slideUp 0.6s ease-out;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-hover);
-        }
-
-        .card-title {
-            color: var(--primary-color);
-            margin-bottom: 1.5rem;
-            font-size: 1.4rem;
-            display: flex;
-            align-items: center;
-            gap: 0.7rem;
-        }
-
-        .card-title i {
-            background-color: var(--primary-color);
-            color: white;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-            color: var(--text-dark);
-        }
-
-        select, input {
-            width: 100%;
-            padding: 0.9rem 1rem;
-            border: 2px solid var(--border-color);
-            border-radius: 10px;
-            background-color: var(--card-bg);
-            color: var(--text-dark);
-            font-size: 1rem;
-            transition: var(--transition);
-        }
-
-        select:focus, input:focus {
-            outline: none;
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
-        }
-
-        .toggle-switch {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 1.5rem;
-            padding: 1rem;
-            background-color: rgba(67, 97, 238, 0.1);
-            border-radius: 10px;
-            border: 1px solid var(--border-color);
-        }
-
-        .switch-label {
-            font-weight: 600;
-            color: var(--primary-color);
-            display: flex;
-            align-items: center;
-            gap: 0.7rem;
-        }
-
-        .switch {
-            position: relative;
-            display: inline-block;
-            width: 60px;
-            height: 30px;
-        }
-
-        .switch input {
-            opacity: 0;
-            width: 0;
-            height: 0;
-        }
-
-        .slider {
-            position: absolute;
-            cursor: pointer;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-color: #ccc;
-            transition: .4s;
-            border-radius: 34px;
-        }
-
-        .slider:before {
-            position: absolute;
-            content: "";
-            height: 22px;
-            width: 22px;
-            left: 4px;
-            bottom: 4px;
-            background-color: white;
-            transition: .4s;
-            border-radius: 50%;
-        }
-
-        input:checked + .slider {
-            background-color: var(--primary-color);
-        }
-
-        input:checked + .slider:before {
-            transform: translateX(30px);
-        }
-
-        .components-config {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .component-box {
-            background-color: rgba(67, 97, 238, 0.05);
-            padding: 1rem;
-            border-radius: 10px;
-            border: 1px solid var(--border-color);
-        }
-
-        .component-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 0.8rem;
-        }
-
-        .component-title {
-            font-weight: 600;
-            color: var(--primary-color);
-        }
-
-        .fixed-marks {
-            font-weight: 700;
-            color: var(--secondary-color);
-        }
-
-        .weightage-display {
-            text-align: center;
-            padding: 0.5rem;
-            background-color: rgba(76, 201, 240, 0.1);
-            border-radius: 8px;
-            margin-top: 0.5rem;
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--primary-color);
-        }
-
-        .assignments-container, .quizzes-container {
-            margin-top: 1rem;
-        }
-
-        .assignment-item, .quiz-item {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 0.8rem;
-            margin-bottom: 0.8rem;
-            align-items: center;
-        }
-
-        .item-label {
-            font-weight: 500;
-            font-size: 0.95rem;
-        }
-
-        .mark-selector {
-            display: flex;
-            gap: 0.5rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .mark-option {
-            padding: 0.3rem 0.8rem;
-            border: 1px solid var(--border-color);
-            border-radius: 5px;
-            cursor: pointer;
-            transition: var(--transition);
-            font-size: 0.85rem;
-            user-select: none;
-        }
-
-        .mark-option.active {
-            background-color: var(--primary-color);
-            color: white;
-            border-color: var(--primary-color);
-        }
-
-        .results-container {
-            grid-column: span 2;
-            animation: slideUp 0.8s ease-out;
-        }
-
-        .results-card {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: white;
-            padding: 2.5rem;
-            border-radius: 16px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .results-card::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-        }
-
-        .gpa-display {
-            font-size: 4.5rem;
-            font-weight: 800;
-            margin: 1rem 0;
-            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-            animation: pulse 2s infinite;
-        }
-
-        .marks-display {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-            margin: 2rem 0;
-        }
-
-        .mark-item {
-            background-color: rgba(255, 255, 255, 0.15);
-            padding: 1.2rem;
-            border-radius: 12px;
-            backdrop-filter: blur(10px);
-        }
-
-        .mark-value {
-            font-size: 2.2rem;
-            font-weight: 700;
-            display: block;
-        }
-
-        .mark-label {
-            font-size: 0.95rem;
-            opacity: 0.9;
-            margin-bottom: 0.3rem;
-        }
-
-        .mark-subtitle {
-            font-size: 0.8rem;
-            opacity: 0.7;
-        }
-
-        .weightage-info {
-            display: flex;
-            justify-content: space-around;
-            margin: 1.5rem 0;
-            padding: 1rem;
-            background-color: rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .weight-item {
-            text-align: center;
-        }
-
-        .gpa-scale {
-            margin-top: 2rem;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: 0.8rem;
-            font-size: 0.9rem;
-        }
-
-        .scale-item {
-            background-color: rgba(255, 255, 255, 0.1);
-            padding: 0.7rem;
-            border-radius: 8px;
-        }
-
-        .scale-mark {
-            font-weight: 700;
-        }
-
-        .scale-gpa {
-            color: var(--success-color);
-            font-weight: 700;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        @keyframes slideUp {
-            from { 
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to { 
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.03); }
-            100% { transform: scale(1); }
-        }
-
-        @media (max-width: 768px) {
-            .calculator-container {
-                grid-template-columns: 1fr;
-            }
-            
-            .results-container {
-                grid-column: span 1;
-            }
-            
-            .controls {
-                justify-content: center;
-            }
-            
-            h1 {
-                font-size: 2rem;
-            }
-            
-            .gpa-display {
-                font-size: 3.5rem;
-            }
-            
-            .components-config {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .card {
-                padding: 1.5rem;
-            }
-            
-            .marks-display {
-                grid-template-columns: 1fr;
-            }
-            
-            .assignment-item, .quiz-item {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="animation-area" id="animationArea"></div>
-    
-    <div class="container">
-        <header>
-            <h1><i class="fas fa-calculator"></i> Student GPA Calculator</h1>
-            <p class="subtitle">Calculate your total marks and GPA with fixed theory structure (Mid: 25, Final: 50) and lab component</p>
-        </header>
-        
-        <div class="controls">
-            <button class="theme-toggle" id="themeToggle">
-                <i class="fas fa-moon"></i> Dark Mode
-            </button>
-            <button class="reset-btn" id="resetBtn">
-                <i class="fas fa-redo"></i> Reset Calculator
-            </button>
-        </div>
-        
-        <div class="calculator-container">
-            <!-- Course Configuration Card -->
-            <div class="card">
-                <h2 class="card-title"><i class="fas fa-cog"></i> Course Configuration</h2>
-                
-                <div class="form-group">
-                    <label for="creditHours"><i class="fas fa-clock"></i> Credit Hours</label>
-                    <select id="creditHours">
-                        <option value="3">3 Credit Hours (Theory + Lab)</option>
-                        <option value="4" selected>4 Credit Hours (Theory + Lab)</option>
-                        <option value="0">Theory Only</option>
-                    </select>
-                </div>
-                
-                <div class="weightage-info" id="weightageInfo">
-                    <!-- Dynamic weightage info will be displayed here -->
-                </div>
-                
-                <div class="toggle-switch">
-                    <div class="switch-label">
-                        <i class="fas fa-flask"></i> Include Lab Component
-                    </div>
-                    <label class="switch">
-                        <input type="checkbox" id="includeLab" checked>
-                        <span class="slider"></span>
-                    </label>
-                </div>
-            </div>
-            
-            <!-- Theory Marks Card -->
-            <div class="card">
-                <h2 class="card-title"><i class="fas fa-book"></i> Theory Marks (Total: 100)</h2>
-                
-                <div class="components-config">
-                    <div class="component-box">
-                        <div class="component-header">
-                            <div class="component-title">Midterm Exam</div>
-                            <div class="fixed-marks">Out of 25</div>
-                        </div>
-                        <div class="form-group">
-                            <label for="midterm">Your Score</label>
-                            <input type="number" id="midterm" min="0" max="25" value="20">
-                        </div>
-                    </div>
-                    
-                    <div class="component-box">
-                        <div class="component-header">
-                            <div class="component-title">Final Exam</div>
-                            <div class="fixed-marks">Out of 50</div>
-                        </div>
-                        <div class="form-group">
-                            <label for="final">Your Score</label>
-                            <input type="number" id="final" min="0" max="50" value="42">
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Assignments Section -->
-                <div class="form-group">
-                    <div class="component-header">
-                        <div class="component-title"><i class="fas fa-tasks"></i> Assignments (Max: 4)</div>
-                    </div>
-                    <div class="assignments-container" id="assignmentsContainer">
-                        <!-- Assignment inputs will be generated here -->
-                    </div>
-                </div>
-                
-                <!-- Quizzes Section -->
-                <div class="form-group">
-                    <div class="component-header">
-                        <div class="component-title"><i class="fas fa-question-circle"></i> Quizzes (Max: 4)</div>
-                    </div>
-                    <div class="quizzes-container" id="quizzesContainer">
-                        <!-- Quiz inputs will be generated here -->
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Lab Marks Card -->
-            <div class="card" id="labCard">
-                <h2 class="card-title"><i class="fas fa-flask"></i> Lab Marks (Total: 100)</h2>
-                
-                <!-- Lab Assignments -->
-                <div class="form-group">
-                    <div class="component-header">
-                        <div class="component-title">Lab Assignments (4 assignments)</div>
-                        <div class="fixed-marks">Each: 10 marks</div>
-                    </div>
-                    <div class="assignments-container" id="labAssignmentsContainer">
-                        <!-- Lab assignment inputs will be generated here -->
-                    </div>
-                </div>
-                
-                <!-- Lab Mid and Final -->
-                <div class="components-config">
-                    <div class="component-box">
-                        <div class="component-header">
-                            <div class="component-title">Lab Mid Exam</div>
-                            <div class="fixed-marks">Out of 25</div>
-                        </div>
-                        <div class="form-group">
-                            <label for="labMid">Your Score</label>
-                            <input type="number" id="labMid" min="0" max="25" value="20">
-                        </div>
-                    </div>
-                    
-                    <div class="component-box">
-                        <div class="component-header">
-                            <div class="component-title">Lab Final Exam</div>
-                            <div class="fixed-marks">Out of 50</div>
-                        </div>
-                        <div class="form-group">
-                            <label for="labFinal">Your Score</label>
-                            <input type="number" id="labFinal" min="0" max="50" value="42">
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Results Card -->
-            <div class="results-container">
-                <div class="card results-card">
-                    <h2 class="card-title" style="color: white;"><i class="fas fa-chart-line"></i> Results</h2>
-                    
-                    <div class="gpa-display" id="gpaDisplay">3.8</div>
-                    <p style="font-size: 1.2rem; opacity: 0.9;">Your Calculated GPA</p>
-                    
-                    <div class="marks-display">
-                        <div class="mark-item">
-                            <span class="mark-label">Theory Marks</span>
-                            <span class="mark-value" id="theoryResult">67.5</span>
-                            <span class="mark-subtitle" id="theoryWeightage">Weightage: 75%</span>
-                        </div>
-                        
-                        <div class="mark-item">
-                            <span class="mark-label">Lab Marks</span>
-                            <span class="mark-value" id="labResult">86.3</span>
-                            <span class="mark-subtitle" id="labWeightage">Weightage: 25%</span>
-                        </div>
-                        
-                        <div class="mark-item">
-                            <span class="mark-label">Final Course</span>
-                            <span class="mark-value" id="totalResult">89.1</span>
-                            <span class="mark-subtitle">Total Marks /100</span>
-                        </div>
-                    </div>
-                    
-                    <div class="weightage-info" id="finalWeightage">
-                        <!-- Final weightage breakdown will be displayed here -->
-                    </div>
-                    
-                    <div class="gpa-scale">
-                        <div class="scale-item">
-                            <span class="scale-mark">85-100</span> → <span class="scale-gpa">4.0</span>
-                        </div>
-                        <div class="scale-item">
-                            <span class="scale-mark">80-84</span> → <span class="scale-gpa">3.7</span>
-                        </div>
-                        <div class="scale-item">
-                            <span class="scale-mark">75-79</span> → <span class="scale-gpa">3.3</span>
-                        </div>
-                        <div class="scale-item">
-                            <span class="scale-mark">70-74</span> → <span class="scale-gpa">3.0</span>
-                        </div>
-                        <div class="scale-item">
-                            <span class="scale-mark">65-69</span> → <span class="scale-gpa">2.7</span>
-                        </div>
-                        <div class="scale-item">
-                            <span class="scale-mark">Below 65</span> → <span class="scale-gpa">Below 2.7</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <!-- Ambient Background -->
+    <div class="bg-decor" aria-hidden="true">
+        <div class="bg-orb orb-1"></div>
+        <div class="bg-orb orb-2"></div>
+        <div class="bg-orb orb-3"></div>
+        <div class="bg-grid"></div>
     </div>
 
-    <script>
-        // DOM Elements
-        const themeToggle = document.getElementById('themeToggle');
-        const resetBtn = document.getElementById('resetBtn');
-        const creditHours = document.getElementById('creditHours');
-        const includeLab = document.getElementById('includeLab');
-        const labCard = document.getElementById('labCard');
-        const weightageInfo = document.getElementById('weightageInfo');
-        const finalWeightage = document.getElementById('finalWeightage');
-        
-        // Theory inputs
-        const midterm = document.getElementById('midterm');
-        const final = document.getElementById('final');
-        const assignmentsContainer = document.getElementById('assignmentsContainer');
-        const quizzesContainer = document.getElementById('quizzesContainer');
-        
-        // Lab inputs
-        const labMid = document.getElementById('labMid');
-        const labFinal = document.getElementById('labFinal');
-        const labAssignmentsContainer = document.getElementById('labAssignmentsContainer');
-        
-        // Result elements
-        const gpaDisplay = document.getElementById('gpaDisplay');
-        const theoryResult = document.getElementById('theoryResult');
-        const labResult = document.getElementById('labResult');
-        const totalResult = document.getElementById('totalResult');
-        const theoryWeightage = document.getElementById('theoryWeightage');
-        const labWeightage = document.getElementById('labWeightage');
-        
-        // Data storage
-        let assignmentData = [];
-        let quizData = [];
-        let labAssignmentData = [];
-        
-        // Default values
-        const DEFAULT_VALUES = {
-            creditHours: '4',
-            includeLab: true,
-            midterm: '20',
-            final: '42',
-            labMid: '20',
-            labFinal: '42',
-            assignments: [
-                { maxMarks: 5, score: '4' },
-                { maxMarks: 5, score: '4' },
-                { maxMarks: 10, score: '8' },
-                { maxMarks: 10, score: '8' }
-            ],
-            quizzes: [
-                { maxMarks: 5, score: '4' },
-                { maxMarks: 5, score: '4' },
-                { maxMarks: 10, score: '8' },
-                { maxMarks: 10, score: '8' }
-            ],
-            labAssignments: ['8', '9', '7', '8']
-        };
+    <div class="app-shell">
+        <!-- Top Navigation / Header -->
+        <header class="top-header">
+            <div class="brand">
+                <div class="brand-icon" aria-hidden="true">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>Student GPA Calculator</h1>
+                    <p class="subtitle">Real-time grade &amp; GPA estimation with weighted Theory (Mid 25 / Final 50) and Lab components</p>
+                </div>
+            </div>
 
-        // Initialize the calculator
-        document.addEventListener('DOMContentLoaded', function() {
-            // Generate initial inputs
-            generateTheoryInputs();
-            generateLabInputs();
-            
-            // Create background animations
-            createAnimations();
-            
-            // Set up event listeners
-            setupEventListeners();
-            
-            // Calculate initial values
-            updateWeightageInfo();
-            calculateTotals();
-        });
-        
-        function setupEventListeners() {
-            // Theme toggle
-            themeToggle.addEventListener('click', toggleTheme);
-            
-            // Reset button
-            resetBtn.addEventListener('click', resetCalculator);
-            
-            // Credit hours change
-            creditHours.addEventListener('change', function() {
-                updateWeightageInfo();
-                updateLabVisibility();
-                calculateTotals();
-            });
-            
-            // Lab toggle
-            includeLab.addEventListener('change', function() {
-                updateLabVisibility();
-                updateWeightageInfo();
-                calculateTotals();
-            });
-            
-            // Input changes that affect calculations
-            const allInputs = [midterm, final, labMid, labFinal];
-            allInputs.forEach(input => {
-                input.addEventListener('input', calculateTotals);
-            });
-        }
-        
-        function updateLabVisibility() {
-            const includeLabChecked = includeLab.checked;
-            const creditHrs = parseInt(creditHours.value);
-            
-            if (creditHrs === 0) {
-                // Theory only
-                labCard.style.display = 'none';
-                includeLab.checked = false;
-                includeLab.disabled = true;
-            } else {
-                includeLab.disabled = false;
-                labCard.style.display = includeLabChecked ? 'block' : 'none';
-            }
-        }
-        
-        function updateWeightageInfo() {
-            const creditHrs = parseInt(creditHours.value);
-            const includeLabChecked = includeLab.checked;
-            
-            let theoryWeight = 100;
-            let labWeight = 0;
-            
-            if (creditHrs === 3 && includeLabChecked) {
-                theoryWeight = 67;
-                labWeight = 33;
-            } else if (creditHrs === 4 && includeLabChecked) {
-                theoryWeight = 75;
-                labWeight = 25;
-            } else if (creditHrs === 0) {
-                theoryWeight = 100;
-                labWeight = 0;
-            }
-            
-            // Update weightage info display
-            weightageInfo.innerHTML = `
-                <div class="weight-item">
-                    <div style="font-size: 1.5rem; font-weight: 700;">${theoryWeight}%</div>
-                    <div>Theory Weightage</div>
-                </div>
-                ${labWeight > 0 ? `
-                <div class="weight-item">
-                    <div style="font-size: 1.5rem; font-weight: 700;">${labWeight}%</div>
-                    <div>Lab Weightage</div>
-                </div>
-                ` : ''}
-            `;
-            
-            // Update result display weightage
-            theoryWeightage.textContent = `Weightage: ${theoryWeight}%`;
-            labWeightage.textContent = `Weightage: ${labWeight}%`;
-        }
-        
-        function generateTheoryInputs() {
-            // Generate 4 assignments
-            assignmentsContainer.innerHTML = '';
-            assignmentData = [];
-            
-            for (let i = 1; i <= 4; i++) {
-                const div = document.createElement('div');
-                div.className = 'assignment-item';
-                div.innerHTML = `
-                    <div>
-                        <div class="item-label">Assignment ${i}</div>
-                        <div class="mark-selector">
-                            <span class="mark-option ${i <= 2 ? 'active' : ''}" data-assign="${i}" data-mark="5">5 marks</span>
-                            <span class="mark-option ${i > 2 ? 'active' : ''}" data-assign="${i}" data-mark="10">10 marks</span>
+            <div class="header-actions">
+                <button type="button" class="btn-action" id="themeToggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                    <span>Dark Mode</span>
+                </button>
+                <button type="button" class="btn-action btn-reset" id="resetBtn" aria-label="Reset all calculator inputs">
+                    <i class="fas fa-rotate-left"></i>
+                    <span>Reset</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Grid -->
+        <main class="dashboard-grid">
+            <!-- Left Column: Inputs -->
+            <div class="inputs-column">
+                <!-- Course Configuration Card -->
+                <section class="card config-card" aria-labelledby="configHeading">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <span class="card-icon"><i class="fas fa-sliders"></i></span>
+                            <div>
+                                <h2 id="configHeading">Course Configuration</h2>
+                                <p class="card-desc">Choose credit hours and lab inclusion</p>
+                            </div>
                         </div>
                     </div>
-                    <input type="number" class="assignment-score" id="assignmentScore${i}" min="0" max="10" value="${i <= 2 ? 4 : 8}" data-assign="${i}">
-                `;
-                assignmentsContainer.appendChild(div);
-                
-                // Store reference
-                assignmentData.push({
-                    maxMarks: i <= 2 ? 5 : 10,
-                    scoreInput: div.querySelector(`#assignmentScore${i}`)
-                });
-                
-                // Add event listeners
-                div.querySelector(`#assignmentScore${i}`).addEventListener('input', calculateTotals);
-                
-                // Add mark selector listeners
-                div.querySelectorAll('.mark-option').forEach(option => {
-                    option.addEventListener('click', function() {
-                        const assignNum = parseInt(this.dataset.assign);
-                        const markValue = parseInt(this.dataset.mark);
-                        
-                        // Update active class
-                        this.parentElement.querySelectorAll('.mark-option').forEach(opt => {
-                            opt.classList.remove('active');
-                        });
-                        this.classList.add('active');
-                        
-                        // Update max marks for this assignment
-                        assignmentData[assignNum-1].maxMarks = markValue;
-                        
-                        // Update input max value
-                        const scoreInput = document.getElementById(`assignmentScore${assignNum}`);
-                        scoreInput.max = markValue;
-                        
-                        // Adjust score if it exceeds new max
-                        if (parseFloat(scoreInput.value) > markValue) {
-                            scoreInput.value = markValue;
-                        }
-                        
-                        calculateTotals();
-                    });
-                });
-            }
-            
-            // Generate 4 quizzes
-            quizzesContainer.innerHTML = '';
-            quizData = [];
-            
-            for (let i = 1; i <= 4; i++) {
-                const div = document.createElement('div');
-                div.className = 'quiz-item';
-                div.innerHTML = `
-                    <div>
-                        <div class="item-label">Quiz ${i}</div>
-                        <div class="mark-selector">
-                            <span class="mark-option ${i <= 2 ? 'active' : ''}" data-quiz="${i}" data-mark="5">5 marks</span>
-                            <span class="mark-option ${i > 2 ? 'active' : ''}" data-quiz="${i}" data-mark="10">10 marks</span>
+
+                    <div class="config-controls">
+                        <div class="form-group">
+                            <label for="creditHours">
+                                <i class="fas fa-clock"></i> Credit Hours
+                            </label>
+                            <div class="select-wrapper">
+                                <select id="creditHours">
+                                    <option value="3">3 Credit Hours (Theory + Lab)</option>
+                                    <option value="4" selected>4 Credit Hours (Theory + Lab)</option>
+                                    <option value="0">Theory Only (No Lab)</option>
+                                </select>
+                                <i class="fas fa-chevron-down select-arrow" aria-hidden="true"></i>
+                            </div>
+                        </div>
+
+                        <div class="toggle-card">
+                            <div class="toggle-info">
+                                <span class="toggle-title">
+                                    <i class="fas fa-flask"></i> Include Lab Component
+                                </span>
+                                <span class="toggle-hint" id="labToggleHint">Lab counts toward final GPA</span>
+                            </div>
+                            <label class="switch" aria-label="Include Lab Component">
+                                <input type="checkbox" id="includeLab" checked>
+                                <span class="slider"></span>
+                            </label>
                         </div>
                     </div>
-                    <input type="number" class="quiz-score" id="quizScore${i}" min="0" max="10" value="${i <= 2 ? 4 : 8}" data-quiz="${i}">
-                `;
-                quizzesContainer.appendChild(div);
-                
-                // Store reference
-                quizData.push({
-                    maxMarks: i <= 2 ? 5 : 10,
-                    scoreInput: div.querySelector(`#quizScore${i}`)
-                });
-                
-                // Add event listeners
-                div.querySelector(`#quizScore${i}`).addEventListener('input', calculateTotals);
-                
-                // Add mark selector listeners
-                div.querySelectorAll('.mark-option').forEach(option => {
-                    option.addEventListener('click', function() {
-                        const quizNum = parseInt(this.dataset.quiz);
-                        const markValue = parseInt(this.dataset.mark);
-                        
-                        // Update active class
-                        this.parentElement.querySelectorAll('.mark-option').forEach(opt => {
-                            opt.classList.remove('active');
-                        });
-                        this.classList.add('active');
-                        
-                        // Update max marks for this quiz
-                        quizData[quizNum-1].maxMarks = markValue;
-                        
-                        // Update input max value
-                        const scoreInput = document.getElementById(`quizScore${quizNum}`);
-                        scoreInput.max = markValue;
-                        
-                        // Adjust score if it exceeds new max
-                        if (parseFloat(scoreInput.value) > markValue) {
-                            scoreInput.value = markValue;
-                        }
-                        
-                        calculateTotals();
-                    });
-                });
-            }
-        }
-        
-        function generateLabInputs() {
-            // Generate 4 lab assignments (each 10 marks)
-            labAssignmentsContainer.innerHTML = '';
-            labAssignmentData = [];
-            
-            for (let i = 1; i <= 4; i++) {
-                const div = document.createElement('div');
-                div.className = 'assignment-item';
-                div.innerHTML = `
-                    <span class="item-label">Lab Assignment ${i} (10 marks)</span>
-                    <input type="number" class="lab-assignment-score" id="labAssignmentScore${i}" min="0" max="10" value="${DEFAULT_VALUES.labAssignments[i-1]}">
-                `;
-                labAssignmentsContainer.appendChild(div);
-                
-                // Store reference
-                labAssignmentData.push({
-                    maxMarks: 10,
-                    scoreInput: div.querySelector(`#labAssignmentScore${i}`)
-                });
-                
-                // Add event listener
-                div.querySelector(`#labAssignmentScore${i}`).addEventListener('input', calculateTotals);
-            }
-            
-            // Add event listeners for lab exams
-            labMid.addEventListener('input', calculateTotals);
-            labFinal.addEventListener('input', calculateTotals);
-        }
-        
-        function calculateTotals() {
-            // 1. Calculate Theory Total (out of 100)
-            // Midterm: 25 marks
-            const midtermScore = parseFloat(midterm.value) || 0;
-            const midtermPercentage = (midtermScore / 25) * 25; // 25% of theory
-            
-            // Final: 50 marks
-            const finalScore = parseFloat(final.value) || 0;
-            const finalPercentage = (finalScore / 50) * 50; // 50% of theory
-            
-            // Assignments (remaining 25% of theory)
-            let assignmentTotal = 0;
-            let assignmentMaxTotal = 0;
-            
-            assignmentData.forEach(item => {
-                const score = parseFloat(item.scoreInput.value) || 0;
-                const max = item.maxMarks;
-                
-                // Prevent score from exceeding max
-                if (score > max) {
-                    item.scoreInput.value = max;
-                    assignmentTotal += max;
-                } else {
-                    assignmentTotal += score;
-                }
-                assignmentMaxTotal += max;
-            });
-            
-            // Quizzes (part of the remaining 25% of theory)
-            let quizTotal = 0;
-            let quizMaxTotal = 0;
-            
-            quizData.forEach(item => {
-                const score = parseFloat(item.scoreInput.value) || 0;
-                const max = item.maxMarks;
-                
-                // Prevent score from exceeding max
-                if (score > max) {
-                    item.scoreInput.value = max;
-                    quizTotal += max;
-                } else {
-                    quizTotal += score;
-                }
-                quizMaxTotal += max;
-            });
-            
-            // Calculate assignments and quizzes contribution to theory (25 marks total)
-            const totalAssignQuizMarks = assignmentMaxTotal + quizMaxTotal;
-            const assignQuizPercentage = totalAssignQuizMarks > 0 ? 
-                ((assignmentTotal + quizTotal) / totalAssignQuizMarks) * 25 : 0;
-            
-            // Theory total out of 100
-            const theoryTotal = midtermPercentage + finalPercentage + assignQuizPercentage;
-            
-            // 2. Calculate Lab Total (out of 100) if included
-            let labTotal = 0;
-            if (includeLab.checked) {
-                // Lab assignments: 4 × 10 = 40 marks
-                let labAssignmentTotal = 0;
-                labAssignmentData.forEach(item => {
-                    const score = parseFloat(item.scoreInput.value) || 0;
-                    const max = item.maxMarks;
-                    
-                    if (score > max) {
-                        item.scoreInput.value = max;
-                        labAssignmentTotal += max;
-                    } else {
-                        labAssignmentTotal += score;
-                    }
-                });
-                
-                // Lab mid: 25 marks
-                const labMidScore = parseFloat(labMid.value) || 0;
-                const labMidPercentage = (labMidScore / 25) * 25;
-                
-                // Lab final: 50 marks
-                const labFinalScore = parseFloat(labFinal.value) || 0;
-                const labFinalPercentage = (labFinalScore / 50) * 50;
-                
-                // Lab total out of 100 (Assignments: 40%, Mid: 25%, Final: 50% = 115%, scaled to 100%)
-                const labRawTotal = labAssignmentTotal + labMidScore + labFinalScore;
-                labTotal = (labRawTotal / 115) * 100;
-            }
-            
-            // 3. Apply weightage based on credit hours
-            const creditHrs = parseInt(creditHours.value);
-            const includeLabChecked = includeLab.checked;
-            
-            let theoryWeight = 100;
-            let labWeight = 0;
-            
-            if (creditHrs === 3 && includeLabChecked) {
-                theoryWeight = 67;
-                labWeight = 33;
-            } else if (creditHrs === 4 && includeLabChecked) {
-                theoryWeight = 75;
-                labWeight = 25;
-            }
-            
-            // 4. Calculate final course marks
-            const finalCourseMarks = (theoryTotal * theoryWeight / 100) + (labTotal * labWeight / 100);
-            
-            // 5. Calculate GPA
-            let gpa;
-            if (finalCourseMarks >= 85) gpa = 4.0;
-            else if (finalCourseMarks >= 80) gpa = 3.7;
-            else if (finalCourseMarks >= 75) gpa = 3.3;
-            else if (finalCourseMarks >= 70) gpa = 3.0;
-            else if (finalCourseMarks >= 65) gpa = 2.7;
-            else if (finalCourseMarks >= 60) gpa = 2.3;
-            else if (finalCourseMarks >= 55) gpa = 2.0;
-            else if (finalCourseMarks >= 50) gpa = 1.7;
-            else gpa = 0.0;
-            
-            // 6. Update display
-            gpaDisplay.textContent = gpa.toFixed(1);
-            theoryResult.textContent = theoryTotal.toFixed(1);
-            labResult.textContent = labTotal.toFixed(1);
-            totalResult.textContent = finalCourseMarks.toFixed(1);
-            
-            // Color code GPA
-            if (gpa >= 3.7) {
-                gpaDisplay.style.color = '#4ade80'; // Green
-            } else if (gpa >= 3.0) {
-                gpaDisplay.style.color = '#60a5fa'; // Blue
-            } else if (gpa >= 2.0) {
-                gpaDisplay.style.color = '#fbbf24'; // Yellow
-            } else {
-                gpaDisplay.style.color = '#f87171'; // Red
-            }
-            
-            // Update final weightage breakdown
-            finalWeightage.innerHTML = `
-                <div class="weight-item">
-                    <div>${theoryTotal.toFixed(1)} × ${theoryWeight}%</div>
-                    <div>= ${(theoryTotal * theoryWeight / 100).toFixed(1)}</div>
+
+                    <!-- Dynamic Weightage Bar -->
+                    <div class="weightage-panel">
+                        <div class="weightage-labels" id="weightageInfo">
+                            <!-- Populated dynamically -->
+                        </div>
+                        <div class="weightage-bar-track" aria-hidden="true">
+                            <div class="weightage-bar-theory" id="theoryWeightBar"></div>
+                            <div class="weightage-bar-lab" id="labWeightBar"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Theory Marks Card -->
+                <section class="card theory-card" aria-labelledby="theoryHeading">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <span class="card-icon"><i class="fas fa-book-open"></i></span>
+                            <div>
+                                <h2 id="theoryHeading">Theory Marks</h2>
+                                <p class="card-desc">Fixed Mid (25) + Final (50) + Sessional (25)</p>
+                            </div>
+                        </div>
+                        <div class="section-badge" id="theoryBadge">82.0 / 100</div>
+                    </div>
+
+                    <!-- Exams -->
+                    <div class="exam-grid">
+                        <div class="exam-box">
+                            <div class="exam-top">
+                                <span class="exam-name">Midterm Exam</span>
+                                <span class="max-pill">Max 25</span>
+                            </div>
+                            <div class="input-row">
+                                <input type="number" id="midterm" min="0" max="25" step="0.5" value="20" aria-label="Midterm Exam Score">
+                                <span class="input-suffix">/ 25</span>
+                            </div>
+                            <div class="mini-progress"><div class="mini-progress-fill" id="midtermProgress"></div></div>
+                        </div>
+
+                        <div class="exam-box">
+                            <div class="exam-top">
+                                <span class="exam-name">Final Exam</span>
+                                <span class="max-pill">Max 50</span>
+                            </div>
+                            <div class="input-row">
+                                <input type="number" id="final" min="0" max="50" step="0.5" value="42" aria-label="Final Exam Score">
+                                <span class="input-suffix">/ 50</span>
+                            </div>
+                            <div class="mini-progress"><div class="mini-progress-fill" id="finalProgress"></div></div>
+                        </div>
+                    </div>
+
+                    <!-- Assignments & Quizzes -->
+                    <div class="sessional-wrapper">
+                        <div class="sessional-summary-bar">
+                            <span><i class="fas fa-layer-group"></i> Assignments &amp; Quizzes (25% Weightage)</span>
+                            <strong id="sessionalSubtotal">48 / 60 &rarr; 20.0 pts</strong>
+                        </div>
+
+                        <div class="sessional-grid">
+                            <div class="sessional-column">
+                                <h3 class="subsection-title">
+                                    <i class="fas fa-tasks"></i> Assignments (4)
+                                </h3>
+                                <div class="items-list" id="assignmentsContainer">
+                                    <!-- Generated by JS -->
+                                </div>
+                            </div>
+
+                            <div class="sessional-column">
+                                <h3 class="subsection-title">
+                                    <i class="fas fa-circle-question"></i> Quizzes (4)
+                                </h3>
+                                <div class="items-list" id="quizzesContainer">
+                                    <!-- Generated by JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Lab Marks Card -->
+                <section class="card lab-card" id="labCard" aria-labelledby="labHeading">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <span class="card-icon icon-lab"><i class="fas fa-flask-vial"></i></span>
+                            <div>
+                                <h2 id="labHeading">Lab Marks</h2>
+                                <p class="card-desc">4 Assignments (40) + Lab Mid (25) + Lab Final (50), scaled to 100</p>
+                            </div>
+                        </div>
+                        <div class="section-badge badge-lab" id="labBadge">81.7 / 100</div>
+                    </div>
+
+                    <div class="lab-assignments-section">
+                        <div class="subsection-header">
+                            <h3 class="subsection-title"><i class="fas fa-vials"></i> Lab Assignments (4)</h3>
+                            <span class="max-pill">10 marks each</span>
+                        </div>
+                        <div class="lab-items-grid" id="labAssignmentsContainer">
+                            <!-- Generated by JS -->
+                        </div>
+                    </div>
+
+                    <div class="exam-grid">
+                        <div class="exam-box">
+                            <div class="exam-top">
+                                <span class="exam-name">Lab Mid Exam</span>
+                                <span class="max-pill">Max 25</span>
+                            </div>
+                            <div class="input-row">
+                                <input type="number" id="labMid" min="0" max="25" step="0.5" value="20" aria-label="Lab Mid Exam Score">
+                                <span class="input-suffix">/ 25</span>
+                            </div>
+                            <div class="mini-progress"><div class="mini-progress-fill fill-lab" id="labMidProgress"></div></div>
+                        </div>
+
+                        <div class="exam-box">
+                            <div class="exam-top">
+                                <span class="exam-name">Lab Final Exam</span>
+                                <span class="max-pill">Max 50</span>
+                            </div>
+                            <div class="input-row">
+                                <input type="number" id="labFinal" min="0" max="50" step="0.5" value="42" aria-label="Lab Final Exam Score">
+                                <span class="input-suffix">/ 50</span>
+                            </div>
+                            <div class="mini-progress"><div class="mini-progress-fill fill-lab" id="labFinalProgress"></div></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column: Sticky Live Results -->
+            <aside class="results-column" aria-labelledby="resultsHeading">
+                <div class="results-card">
+                    <div class="results-header">
+                        <h2 id="resultsHeading"><i class="fas fa-chart-line"></i> Live Results</h2>
+                        <span class="grade-pill" id="gradeBadge">Grade A-</span>
+                    </div>
+
+                    <!-- Circular SVG GPA Gauge -->
+                    <div class="gpa-gauge-wrapper">
+                        <svg class="gpa-gauge" viewBox="0 0 180 180" aria-hidden="true">
+                            <circle class="gauge-track" cx="90" cy="90" r="76"></circle>
+                            <circle class="gauge-progress" id="gpaGaugeRing" cx="90" cy="90" r="76"></circle>
+                        </svg>
+                        <div class="gpa-center">
+                            <span class="gpa-label">GPA</span>
+                            <span class="gpa-value" id="gpaDisplay">3.7</span>
+                            <span class="gpa-max">out of 4.0</span>
+                        </div>
+                    </div>
+
+                    <p class="gpa-status-text" id="gpaStatusText">Strong Performance</p>
+
+                    <!-- Course Total Progress -->
+                    <div class="total-score-box">
+                        <div class="total-score-row">
+                            <span>Final Course Score</span>
+                            <strong id="totalResult">81.9<span> / 100</span></strong>
+                        </div>
+                        <div class="total-progress-track">
+                            <div class="total-progress-fill" id="totalProgressBar"></div>
+                        </div>
+                    </div>
+
+                    <!-- Breakdown Tiles -->
+                    <div class="breakdown-grid">
+                        <div class="breakdown-tile">
+                            <span class="tile-label">Theory Marks</span>
+                            <span class="tile-value" id="theoryResult">82.0</span>
+                            <span class="tile-sub" id="theoryWeightage">Weightage: 75%</span>
+                        </div>
+                        <div class="breakdown-tile" id="labResultTile">
+                            <span class="tile-label">Lab Marks</span>
+                            <span class="tile-value" id="labResult">81.7</span>
+                            <span class="tile-sub" id="labWeightage">Weightage: 25%</span>
+                        </div>
+                    </div>
+
+                    <!-- Weighted Formula Breakdown -->
+                    <div class="formula-box" id="finalWeightage">
+                        <!-- Dynamic breakdown -->
+                    </div>
+
+                    <!-- Interactive Grading Scale -->
+                    <div class="scale-section">
+                        <h3 class="scale-heading">Grading Scale</h3>
+                        <div class="gpa-scale" id="gpaScaleList">
+                            <div class="scale-item" data-min="85" data-max="100">
+                                <span class="scale-grade">A</span>
+                                <span class="scale-range">85–100</span>
+                                <span class="scale-gpa">4.0</span>
+                            </div>
+                            <div class="scale-item" data-min="80" data-max="84.999">
+                                <span class="scale-grade">A-</span>
+                                <span class="scale-range">80–84</span>
+                                <span class="scale-gpa">3.7</span>
+                            </div>
+                            <div class="scale-item" data-min="75" data-max="79.999">
+                                <span class="scale-grade">B+</span>
+                                <span class="scale-range">75–79</span>
+                                <span class="scale-gpa">3.3</span>
+                            </div>
+                            <div class="scale-item" data-min="70" data-max="74.999">
+                                <span class="scale-grade">B</span>
+                                <span class="scale-range">70–74</span>
+                                <span class="scale-gpa">3.0</span>
+                            </div>
+                            <div class="scale-item" data-min="65" data-max="69.999">
+                                <span class="scale-grade">B-</span>
+                                <span class="scale-range">65–69</span>
+                                <span class="scale-gpa">2.7</span>
+                            </div>
+                            <div class="scale-item" data-min="60" data-max="64.999">
+                                <span class="scale-grade">C+</span>
+                                <span class="scale-range">60–64</span>
+                                <span class="scale-gpa">2.3</span>
+                            </div>
+                            <div class="scale-item" data-min="55" data-max="59.999">
+                                <span class="scale-grade">C</span>
+                                <span class="scale-range">55–59</span>
+                                <span class="scale-gpa">2.0</span>
+                            </div>
+                            <div class="scale-item" data-min="50" data-max="54.999">
+                                <span class="scale-grade">C-</span>
+                                <span class="scale-range">50–54</span>
+                                <span class="scale-gpa">1.7</span>
+                            </div>
+                            <div class="scale-item" data-min="0" data-max="49.999">
+                                <span class="scale-grade">F</span>
+                                <span class="scale-range">&lt; 50</span>
+                                <span class="scale-gpa">0.0</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                ${labWeight > 0 ? `
-                <div class="weight-item">
-                    <div>${labTotal.toFixed(1)} × ${labWeight}%</div>
-                    <div>= ${(labTotal * labWeight / 100).toFixed(1)}</div>
-                </div>
-                ` : ''}
-            `;
-        }
-        
-        function toggleTheme() {
-            document.body.classList.toggle('dark-mode');
-            const icon = themeToggle.querySelector('i');
-            if (document.body.classList.contains('dark-mode')) {
-                icon.className = 'fas fa-sun';
-                themeToggle.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
-            } else {
-                icon.className = 'fas fa-moon';
-                themeToggle.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
-            }
-        }
-        
-        function resetCalculator() {
-            // Reset all inputs to default values
-            creditHours.value = DEFAULT_VALUES.creditHours;
-            includeLab.checked = DEFAULT_VALUES.includeLab;
-            includeLab.disabled = false;
-            
-            midterm.value = DEFAULT_VALUES.midterm;
-            final.value = DEFAULT_VALUES.final;
-            
-            labMid.value = DEFAULT_VALUES.labMid;
-            labFinal.value = DEFAULT_VALUES.labFinal;
-            
-            // Reset assignments and quizzes with default values
-            assignmentData.forEach((item, index) => {
-                const defaultVal = DEFAULT_VALUES.assignments[index];
-                item.maxMarks = defaultVal.maxMarks;
-                item.scoreInput.value = defaultVal.score;
-                
-                // Update the mark selector UI
-                const markOption = document.querySelector(`.mark-option[data-assign="${index+1}"][data-mark="${defaultVal.maxMarks}"]`);
-                if (markOption) {
-                    markOption.parentElement.querySelectorAll('.mark-option').forEach(opt => {
-                        opt.classList.remove('active');
-                    });
-                    markOption.classList.add('active');
-                }
-                
-                // Update input max
-                item.scoreInput.max = defaultVal.maxMarks;
-            });
-            
-            // Reset quizzes with default values
-            quizData.forEach((item, index) => {
-                const defaultVal = DEFAULT_VALUES.quizzes[index];
-                item.maxMarks = defaultVal.maxMarks;
-                item.scoreInput.value = defaultVal.score;
-                
-                // Update the mark selector UI
-                const markOption = document.querySelector(`.mark-option[data-quiz="${index+1}"][data-mark="${defaultVal.maxMarks}"]`);
-                if (markOption) {
-                    markOption.parentElement.querySelectorAll('.mark-option').forEach(opt => {
-                        opt.classList.remove('active');
-                    });
-                    markOption.classList.add('active');
-                }
-                
-                // Update input max
-                item.scoreInput.max = defaultVal.maxMarks;
-            });
-            
-            // Reset lab assignments
-            labAssignmentData.forEach((item, index) => {
-                item.scoreInput.value = DEFAULT_VALUES.labAssignments[index];
-            });
-            
-            // Update visibility and weightage
-            updateLabVisibility();
-            updateWeightageInfo();
-            
-            // Calculate totals
-            calculateTotals();
-        }
-        
-        function createAnimations() {
-            // Create floating shapes for background animation
-            const shapes = ['circle', 'square', 'triangle'];
-            const colors = ['rgba(67, 97, 238, 0.1)', 'rgba(114, 9, 183, 0.1)', 'rgba(76, 201, 240, 0.1)'];
-            
-            for (let i = 0; i < 15; i++) {
-                const shape = document.createElement('div');
-                const shapeType = shapes[Math.floor(Math.random() * shapes.length)];
-                const color = colors[Math.floor(Math.random() * colors.length)];
-                
-                shape.style.cssText = `
-                    position: absolute;
-                    width: ${20 + Math.random() * 60}px;
-                    height: ${20 + Math.random() * 60}px;
-                    background-color: ${color};
-                    border-radius: ${shapeType === 'circle' ? '50%' : shapeType === 'triangle' ? '0' : '10px'};
-                    top: ${Math.random() * 100}%;
-                    left: ${Math.random() * 100}%;
-                    opacity: ${0.3 + Math.random() * 0.5};
-                    animation: float ${15 + Math.random() * 25}s infinite linear;
-                    z-index: -1;
-                `;
-                
-                if (shapeType === 'triangle') {
-                    shape.style.width = '0';
-                    shape.style.height = '0';
-                    shape.style.background = 'transparent';
-                    shape.style.borderLeft = `${20 + Math.random() * 30}px solid transparent`;
-                    shape.style.borderRight = `${20 + Math.random() * 30}px solid transparent`;
-                    shape.style.borderBottom = `${40 + Math.random() * 40}px solid ${color}`;
-                    shape.style.borderRadius = '0';
-                }
-                
-                document.getElementById('animationArea').appendChild(shape);
-            }
-            
-            // Add CSS for floating animation
-            if (!document.querySelector('#float-animation')) {
-                const style = document.createElement('style');
-                style.id = 'float-animation';
-                style.textContent = `
-                    @keyframes float {
-                        0% {
-                            transform: translate(0, 0) rotate(0deg);
-                        }
-                        25% {
-                            transform: translate(${Math.random() * 100}px, ${Math.random() * 100}px) rotate(90deg);
-                        }
-                        50% {
-                            transform: translate(${Math.random() * 100}px, ${Math.random() * 100}px) rotate(180deg);
-                        }
-                        75% {
-                            transform: translate(${Math.random() * 100}px, ${Math.random() * 100}px) rotate(270deg);
-                        }
-                        100% {
-                            transform: translate(0, 0) rotate(360deg);
-                        }
-                    }
-                `;
-                document.head.appendChild(style);
-            }
-        }
-    </script>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
 </body>
 </html>
